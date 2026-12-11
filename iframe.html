@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Read accountId / env from the URL (must come before the SmartCode) -->
+<script src="assets/params.js"></script>
+<!-- ============ Start Wingify SmartCode: writes the edge.wingify.net tag for accountId + env (assets/smartcode.js) ============ -->
+<script id="smartcode-loader" type="text/javascript" src="assets/smartcode.js"></script>
+<!-- ============ End Wingify SmartCode ============ -->
+<script src="assets/config.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js" defer></script>
+<title>Iframes</title>
+<script src="assets/iframe.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <!-- Shown only when this page is opened with ?chain=…&leaf=… (a link in a nested-iframe chain) -->
+  <section id="chain-section" hidden>
+    <p class="frame-label" id="chain-info"></p>
+    <iframe id="chain-frame" class="stage" title="Nested frame"></iframe>
+  </section>
+
+  <h1>Iframe tests on <span data-site="name"></span></h1>
+  <p class="muted">
+    Load one of the setups below into the frame at the bottom, or build your own.
+    Nesting works through <code>iframe.html?chain=b,c&amp;leaf=about.html</code>: each level embeds the next site's
+    <code>iframe.html</code> until the last one, which loads <code>leaf</code>. Every level keeps
+    <code>accountId</code> and <code>env</code>.
+  </p>
+
+  <h2>Ready-made setups</h2>
+  <div class="grid" id="presets"></div>
+
+  <h2>Build a setup</h2>
+  <form id="builder" class="card">
+    <div class="row">
+      <label>Nesting levels
+        <select name="count">
+          <option value="1">1 (plain iframe)</option>
+          <option value="2">2 (iframe in iframe)</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+      <label>Innermost page <select name="leaf"></select></label>
+    </div>
+    <div class="levels" id="levels"></div>
+    <div class="row">
+      <button type="submit" class="primary">Load into the frame</button>
+    </div>
+  </form>
+
+  <h2>Frame</h2>
+  <p class="frame-label" id="stage-label">Nothing loaded yet.</p>
+  <div class="row" id="stage-tools">
+    <a id="stage-standalone" class="btn" href="iframe.html" target="_blank">Open this setup as its own page ↗</a>
+    <span id="spa-controls" hidden>
+      <strong>Drive the SPA inside:</strong>
+      <button type="button" data-route="home">home</button>
+      <button type="button" data-route="products">products</button>
+      <button type="button" data-route="product/2">product/2</button>
+      <button type="button" data-route="cart">cart</button>
+    </span>
+  </div>
+  <iframe id="stage" class="stage" title="Test frame"></iframe>
+</main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

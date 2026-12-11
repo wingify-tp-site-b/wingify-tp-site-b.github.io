@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Read accountId / env from the URL (must come before the SmartCode) -->
+<script src="assets/params.js"></script>
+<!-- ============ Start Wingify SmartCode: writes the edge.wingify.net tag for accountId + env (assets/smartcode.js) ============ -->
+<script id="smartcode-loader" type="text/javascript" src="assets/smartcode.js"></script>
+<!-- ============ End Wingify SmartCode ============ -->
+<script src="assets/config.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js" defer></script>
+<title>SPA</title>
+<script src="assets/spa.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <h1><span data-site="name"></span> SPA</h1>
+  <p class="muted">
+    One page with client-side routes: the page never reloads when you move between routes here.
+    Links to the other sites are full navigations, since the History API cannot change origin.
+  </p>
+
+  <div class="row" id="spa-mode">
+    <strong>Router:</strong>
+    <label><input type="radio" name="spaMode" value="history"> History API (<code>?route=…</code>, pushState)</label>
+    <label><input type="radio" name="spaMode" value="hash"> Hash (<code>#/…</code>, hashchange)</label>
+  </div>
+
+  <nav class="spa-nav" id="spa-nav"></nav>
+
+  <div class="row" style="margin-bottom:12px">
+    <button type="button" id="spa-back">← history.back()</button>
+    <button type="button" id="spa-forward">history.forward() →</button>
+    <button type="button" id="spa-replace">replaceState → home</button>
+    <button type="button" id="spa-burst">3 quick route changes</button>
+  </div>
+
+  <div id="spa-view" aria-live="polite"></div>
+</main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

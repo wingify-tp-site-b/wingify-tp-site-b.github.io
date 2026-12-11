@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Read accountId / env from the URL (must come before the SmartCode) -->
+<script src="assets/params.js"></script>
+<!-- ============ Start Wingify SmartCode: writes the edge.wingify.net tag for accountId + env (assets/smartcode.js) ============ -->
+<script id="smartcode-loader" type="text/javascript" src="assets/smartcode.js"></script>
+<!-- ============ End Wingify SmartCode ============ -->
+<script src="assets/config.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js" defer></script>
+<title>Home</title>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <section class="hero">
+    <h1>Welcome to <span data-site="name"></span></h1>
+    <p data-site="tagline"></p>
+    <div class="row">
+      <a class="btn btn-primary" href="about.html" id="cta-about">Learn more</a>
+      <a class="btn" href="contact.html" id="cta-contact">Contact us</a>
+      <a class="btn" href="spa.html" id="cta-spa">Open the SPA</a>
+      <a class="btn" href="iframe.html" id="cta-iframe">Iframe tests</a>
+    </div>
+  </section>
+
+  <h2>Featured</h2>
+  <div class="grid">
+    <div class="card">
+      <svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#ffe8d6"/><circle cx="120" cy="60" r="36" fill="#e4572e"/></svg>
+      <h3>Product One</h3>
+      <p class="muted">A dependable everyday pick.</p>
+      <div class="row"><span class="price">$29</span><button type="button" class="primary" onclick="addToCart('Product One')">Add to cart</button></div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#d8f3dc"/><rect x="84" y="24" width="72" height="72" fill="#0f8b8d"/></svg>
+      <h3>Product Two</h3>
+      <p class="muted">Our most popular choice.</p>
+      <div class="row"><span class="price">$49</span><button type="button" class="primary" onclick="addToCart('Product Two')">Add to cart</button></div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#e9d8fd"/><polygon points="120,20 160,100 80,100" fill="#6a4c93"/></svg>
+      <h3>Product Three</h3>
+      <p class="muted">For the ones who want more.</p>
+      <div class="row"><span class="price">$99</span><button type="button" class="primary" onclick="addToCart('Product Three')">Add to cart</button></div>
+    </div>
+  </div>
+  <p class="muted">Cart items on this site: <b data-cart-count>0</b></p>
+
+  <h2>Pages on this site</h2>
+  <ul>
+    <li><a href="about.html">About</a>: text, image, table, accordion</li>
+    <li><a href="contact.html">Contact</a>: form with every common input</li>
+    <li><a href="spa.html">SPA</a>: client-side routing (History API and hash)</li>
+    <li><a href="iframe.html">Iframes</a>: other sites embedded, and iframes nested in iframes</li>
+    <li><a href="about.html" target="_blank">About in a new tab</a></li>
+  </ul>
+
+  <h2>Go to another site</h2>
+  <p class="muted">Every link and button keeps <code>accountId</code> and <code>env</code> on the URL.</p>
+  <div id="cross-site-table"></div>
+
+  <h3>Form submit to another site (GET)</h3>
+  <form id="xsite-form" method="get" class="row">
+    <label>Site <select name="site"></select></label>
+    <label>Page <select name="page"></select></label>
+    <label>Open in <select name="where"><option value="_self">Same tab</option><option value="_blank">New tab</option></select></label>
+    <button type="submit" class="primary">Submit</button>
+  </form>
+</main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

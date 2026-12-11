@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Read accountId / env from the URL (must come before the SmartCode) -->
+<script src="assets/params.js"></script>
+<!-- ============ Start Wingify SmartCode: writes the edge.wingify.net tag for accountId + env (assets/smartcode.js) ============ -->
+<script id="smartcode-loader" type="text/javascript" src="assets/smartcode.js"></script>
+<!-- ============ End Wingify SmartCode ============ -->
+<script src="assets/config.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js" defer></script>
+<title>About</title>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <h1>About <span data-site="name"></span></h1>
+  <p>
+    <span data-site="name"></span> is test site <b data-site="id"></b>. It exists to check how the
+    SmartCode tracks visitors as they move between sites, tabs, SPA routes and iframes.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#f2f4f7"/><path d="M0 100 L60 50 L110 85 L170 30 L240 90 L240 120 L0 120 Z" fill="#98a2b3"/><circle cx="190" cy="28" r="14" fill="#fdb022"/></svg>
+      <h3>Our story</h3>
+      <p class="muted">Started small, still small, on purpose.</p>
+    </div>
+    <div class="card">
+      <h3>Highlights</h3>
+      <ul>
+        <li>Plain HTML, no framework</li>
+        <li>Three pages and an SPA</li>
+        <li>Iframes across sites</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Plans</h2>
+  <div class="table-wrap">
+    <table id="plans-table">
+      <thead><tr><th>Plan</th><th>Price</th><th>Seats</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Starter</td><td>$0</td><td>1</td><td><button type="button" onclick="toast('Starter selected')">Choose</button></td></tr>
+        <tr><td>Growth</td><td>$49</td><td>10</td><td><button type="button" class="primary" onclick="toast('Growth selected')">Choose</button></td></tr>
+        <tr><td>Enterprise</td><td>Custom</td><td>Unlimited</td><td><a class="btn" href="contact.html">Talk to us</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>FAQ</h2>
+  <details><summary>Why three sites?</summary><p>So each one is a third party to the other two.</p></details>
+  <details><summary>Where is the SmartCode?</summary><p>Every page loads <code>assets/smartcode.js</code> from its <code>&lt;head&gt;</code>.</p></details>
+  <details><summary>What do the URL params do?</summary><p><code>accountId</code> picks the account and <code>env</code> picks the SmartCode environment (prod or test).</p></details>
+
+  <h2>Next</h2>
+  <div class="row">
+    <a class="btn" href="index.html">Back home</a>
+    <a class="btn btn-primary" href="contact.html">Contact</a>
+    <a class="btn" href="spa.html?route=products">SPA products</a>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

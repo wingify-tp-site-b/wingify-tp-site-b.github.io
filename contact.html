@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Read accountId / env from the URL (must come before the SmartCode) -->
+<script src="assets/params.js"></script>
+<!-- ============ Start Wingify SmartCode: writes the edge.wingify.net tag for accountId + env (assets/smartcode.js) ============ -->
+<script id="smartcode-loader" type="text/javascript" src="assets/smartcode.js"></script>
+<!-- ============ End Wingify SmartCode ============ -->
+<script src="assets/config.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js" defer></script>
+<title>Contact</title>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <h1>Contact <span data-site="name"></span></h1>
+  <p class="muted">The form does not send anything anywhere; submitting it shows a confirmation on this page.</p>
+
+  <form id="contact-form" class="stack">
+    <label>Name <input type="text" name="name" required placeholder="Jane Doe"></label>
+    <label>Email <input type="email" name="email" required placeholder="jane@example.com"></label>
+    <label>Topic
+      <select name="topic">
+        <option>General question</option>
+        <option>Sales</option>
+        <option>Support</option>
+      </select>
+    </label>
+    <fieldset>
+      <legend>Preferred contact</legend>
+      <label><input type="radio" name="pref" value="email" checked> Email</label>
+      <label><input type="radio" name="pref" value="phone"> Phone</label>
+    </fieldset>
+    <label>Message <textarea name="message" rows="4" placeholder="How can we help?"></textarea></label>
+    <label style="font-weight:400"><input type="checkbox" name="newsletter"> Subscribe to the newsletter</label>
+    <div class="row">
+      <button type="submit" class="primary" id="contact-submit">Send</button>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+
+  <div id="contact-done" class="card" hidden>
+    <h3>Thanks!</h3>
+    <p>We got your message. <a href="index.html">Back home</a></p>
+  </div>
+
+  <h2>Elsewhere</h2>
+  <div class="row">
+    <a class="btn" href="about.html">About</a>
+    <a class="btn" href="spa.html?route=cart">SPA cart</a>
+    <a class="btn" href="iframe.html">Iframes</a>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    tpLog('contact form submitted');
+    e.target.hidden = true;
+    document.getElementById('contact-done').hidden = false;
+  });
+</script>
+</body>
+</html>
